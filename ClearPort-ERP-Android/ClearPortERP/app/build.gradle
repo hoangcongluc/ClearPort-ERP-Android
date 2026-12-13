@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.vmarble.clearport'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.vmarble.clearport'
+        minSdk 24
+        targetSdk 34
+        versionCode 20
+        versionName '20.0'
+    }
+
+    signingConfigs {
+        release {
+            // Khóa ký lấy từ GitHub Secrets (xem HUONG_DAN.md). Không có thì dùng khóa debug.
+            def ks = System.getenv('KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.browser:browser:1.8.0'
+}

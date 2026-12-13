@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ClearPort ERP</string>
+    <!-- Link web app Apps Script. Đổi link ở đây nếu tạo bản triển khai mới. -->
+    <string name="app_url">https://script.google.com/macros/s/AKfycbypfrx9gDRk1jNemGzK5WlAbnVZtwxocfW1fpQ3QhJ_xnqrw08OVH6vXP6xD3OCkRz-/exec</string>
+</resources>
